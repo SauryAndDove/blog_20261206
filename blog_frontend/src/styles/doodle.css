@@ -1,0 +1,449 @@
+:root {
+  /* Colors */
+  --color-ink: #2c2c2c;
+  --color-cream: #fffef5;
+  --color-marker-red: #ff6b6b;
+  --color-marker-teal: #4ecdc4;
+  --color-marker-yellow: #ffd93d;
+  --color-olive: #a98d16;
+
+  /* Typography — Font Families (no monospace) */
+  --font-sans: 'Baloo 2', 'Comic Sans MS', 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+
+  /* Typography — Scale */
+  --text-display: 44px;
+  --leading-display: 1.1;
+  --tracking-display: 0.02em;
+  --text-heading: 32px;
+  --leading-heading: 1.15;
+  --text-subheading: 24px;
+  --leading-subheading: 1.25;
+  --text-body-lg: 18px;
+  --leading-body-lg: 1.6;
+  --text-body: 16px;
+  --leading-body: 1.65;
+  --text-label: 14px;
+  --leading-label: 1.35;
+  --tracking-label: 0.12em;
+
+  /* Weights */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-extrabold: 800;
+
+  /* Spacing */
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+
+  /* Layout */
+  --page-max-width: 1080px;
+  --section-gap: 96px;
+  --card-padding: 32px;
+  --element-gap: 24px;
+
+  /* Border Radius */
+  --radius-cards: 2px;
+  --radius-buttons: 2px;
+  --radius-inputs: 2px;
+  --radius-doodles: 60% 40% 50% 50%;
+
+  /* Elevation (solid colored offsets only) */
+  --shadow-card: 5px 5px 0 var(--color-marker-yellow);
+  --shadow-card-hover: 8px 8px 0 var(--color-marker-red);
+  --shadow-btn: 4px 4px 0 var(--color-marker-red);
+  --shadow-btn-hover: 6px 6px 0 var(--color-marker-teal);
+  --shadow-input-focus: 2px 2px 0 var(--color-marker-yellow);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+h2 {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+
+h3 {
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-subheading);
+}
+
+p {
+  margin: 0 0 var(--spacing-16);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--color-marker-red);
+  outline-offset: 3px;
+}
+
+/* Page container */
+.doodle-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.doodle-main {
+  padding-top: var(--spacing-48);
+  padding-bottom: var(--spacing-96);
+  min-height: 70vh;
+}
+
+.doodle-section + .doodle-section {
+  margin-top: var(--section-gap);
+}
+
+/* Skewed heading utility */
+.doodle-heading-skew {
+  display: inline-block;
+  transform: skewX(-3deg);
+  transition: transform 150ms linear;
+}
+
+.doodle-heading-skew:hover {
+  transform: skewX(0deg);
+}
+
+/* Labels & Meta */
+.doodle-label {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.doodle-meta {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-label);
+  color: rgba(44, 44, 44, 0.68);
+}
+
+/* Scribble Inputs */
+.scribble-input,
+.scribble-textarea,
+.scribble-select {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink);
+  border-radius: var(--radius-inputs);
+  outline: none;
+  transition: border-color 200ms linear, box-shadow 200ms linear;
+}
+
+.scribble-input::placeholder,
+.scribble-textarea::placeholder {
+  color: rgba(44, 44, 44, 0.35);
+}
+
+.scribble-input:focus,
+.scribble-textarea:focus,
+.scribble-select:focus {
+  border-color: var(--color-marker-red);
+  box-shadow: var(--shadow-input-focus);
+}
+
+/* Sticker / Tag Chips */
+.doodle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink);
+  border-radius: var(--radius-buttons);
+  box-shadow: 3px 3px 0 var(--color-marker-yellow);
+  cursor: pointer;
+  transition: transform 150ms linear, background-color 150ms linear, box-shadow 150ms linear;
+}
+
+.doodle-chip:hover {
+  transform: translate(-1px, -2px) rotate(-1deg);
+  box-shadow: 4px 4px 0 var(--color-marker-teal);
+}
+
+.doodle-chip:active {
+  transform: translate(2px, 2px) scale(0.98);
+  box-shadow: none;
+}
+
+.doodle-chip--active {
+  background: var(--color-marker-yellow);
+  color: var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-marker-red);
+}
+
+.doodle-chip--teal {
+  background: var(--color-marker-teal);
+  color: var(--color-ink);
+}
+
+.doodle-chip--olive {
+  background: var(--color-marker-yellow);
+  color: var(--color-olive);
+}
+
+/* Empty & Loading */
+.doodle-empty {
+  padding: var(--spacing-64) var(--spacing-24);
+  text-align: center;
+  border: 3px dashed var(--color-ink);
+  border-radius: var(--radius-cards);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-lg);
+}
+
+/* Markdown Prose (strictly sans-serif, dashed borders, no monospace) */
+.doodle-prose {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: 1.8;
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.doodle-prose h1,
+.doodle-prose h2,
+.doodle-prose h3,
+.doodle-prose h4 {
+  font-family: var(--font-sans);
+  margin-top: 2em;
+  margin-bottom: 0.7em;
+  transform: skewX(-3deg);
+}
+
+.doodle-prose h2 {
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--color-ink);
+}
+
+.doodle-prose a {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+  border-bottom: 2px dashed var(--color-marker-teal);
+  transition: background-color 150ms linear;
+}
+
+.doodle-prose a:hover {
+  background: var(--color-marker-yellow);
+}
+
+.doodle-prose blockquote {
+  margin: 24px 0;
+  padding: 16px 24px;
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink);
+  border-left: 6px dashed var(--color-marker-teal);
+  box-shadow: 4px 4px 0 var(--color-marker-yellow);
+}
+
+.doodle-prose pre {
+  margin: 24px 0;
+  padding: 20px;
+  overflow-x: auto;
+  background: var(--color-cream);
+  border: 2px dashed var(--color-ink);
+  border-radius: var(--radius-cards);
+  box-shadow: 4px 4px 0 var(--color-marker-teal);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.doodle-prose code {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-semibold);
+  background: var(--color-marker-yellow);
+  color: var(--color-olive);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.doodle-prose pre code {
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: var(--font-weight-regular);
+  padding: 0;
+}
+
+.doodle-prose img {
+  margin: 28px auto;
+  border: 3px dashed var(--color-ink);
+  border-radius: var(--radius-cards);
+  box-shadow: 6px 6px 0 var(--color-marker-yellow);
+}
+
+.doodle-prose ul,
+.doodle-prose ol {
+  padding-left: 24px;
+  margin: 0 0 20px;
+}
+
+.doodle-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+
+.doodle-prose th,
+.doodle-prose td {
+  padding: 10px 14px;
+  border: 2px dashed var(--color-ink);
+  text-align: left;
+}
+
+.doodle-prose th {
+  background: var(--color-marker-yellow);
+  color: var(--color-olive);
+  font-family: var(--font-sans);
+}
+
+/* Toast */
+.doodle-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  padding: 14px 22px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border: 3px dashed var(--color-ink);
+  border-radius: var(--radius-cards);
+  box-shadow: 5px 5px 0 var(--color-marker-teal);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: 15px;
+  transform: rotate(-1deg);
+}
+
+.doodle-toast--error {
+  box-shadow: 5px 5px 0 var(--color-marker-red);
+  color: var(--color-marker-red);
+}
+
+/* Back-to-top floating doodle button */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-marker-yellow);
+  color: var(--color-ink);
+  border: 2px dashed var(--color-ink);
+  border-radius: var(--radius-doodles);
+  box-shadow: 4px 4px 0 var(--color-marker-red);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-extrabold);
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 150ms linear, box-shadow 150ms linear, background-color 150ms linear;
+}
+
+.back-to-top:hover {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  transform: translate(-1px, -4px) rotate(6deg);
+  box-shadow: 6px 6px 0 var(--color-marker-teal);
+}
+
+.back-to-top:active {
+  transform: translate(3px, 3px) scale(0.96);
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-display: 34px;
+    --text-heading: 26px;
+    --section-gap: 64px;
+    --card-padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

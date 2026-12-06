@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./blog_backend
+    container_name: blog_backend
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - ./blog_backend/.env
+    volumes:
+      - ./blog_backend/uploads:/app/uploads
+
+  frontend:
+    build: ./blog_frontend
+    container_name: blog_frontend
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      - backend

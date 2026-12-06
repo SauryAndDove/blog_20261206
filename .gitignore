@@ -1,0 +1,16 @@
+# Python
+blog_backend/venv/
+**/__pycache__/
+*.pyc
+
+# Node
+blog_frontend/node_modules/
+blog_frontend/dist/
+
+# Secrets, Uploads & IDE
+blog_backend/.env
+blog_backend/uploads/
+.idea/
+blog_backend/.idea/
+.postman/
+postman/
